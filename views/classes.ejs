@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<section class="page-head"><div class="container"><span class="eyebrow">Schedule</span><h1 class="mt-2">Classes &amp; Schedule</h1><p class="lead mb-0">Weekly live classes. Times are shown as a guide &mdash; your instructor will send a session code for each class.</p></div></section>
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <% classes.forEach(c => { %>
+      <div class="col-md-6">
+        <div class="card-soft h-100 d-flex gap-3">
+          <i class="bi <%= c.icon %> class-icon flex-shrink-0"></i>
+          <div>
+            <h4 class="mb-1"><%= c.name %></h4>
+            <span class="badge badge-sage"><%= c.level %></span>
+            <p class="mt-3 mb-2"><%= c.desc %></p>
+            <div class="small text-muted"><i class="bi bi-clock"></i> <%= c.time %></div>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <div class="text-center mt-5">
+      <a href="/contact" class="btn btn-sage btn-lg">Ask about joining</a>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

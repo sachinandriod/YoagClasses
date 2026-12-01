@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= session.title %> · <%= siteName %></title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="room-body">
+  <header class="room-bar">
+    <div class="d-flex align-items-center gap-2 text-truncate">
+      <i class="bi bi-flower2"></i>
+      <strong class="text-truncate"><%= session.title %></strong>
+      <% if (isHost) { %><span class="badge badge-sage">Host</span><% } %>
+    </div>
+    <a href="<%= isHost ? '/admin' : '/' %>" class="btn btn-sm btn-outline-light" id="leave"><i class="bi bi-box-arrow-left"></i> Leave</a>
+  </header>
+  <div id="meet" class="room-frame" data-domain="<%= video.domain %>" data-room="<%= video.roomName %>" data-jwt="<%= video.jwt %>" data-name="<%= displayName %>" data-title="<%= session.title %>" data-home="<%= isHost ? '/admin' : '/' %>"></div>
+  <div id="room-error" class="d-none room-error">
+    <div class="card-soft text-center">
+      <h4>We couldn't load the video room</h4>
+      <p>Please check your internet connection and refresh the page.</p>
+      <a class="btn btn-sage" href="">Retry</a>
+    </div>
+  </div>
+  <script src="<%= video.scriptSrc %>"></script>
+  <script src="/js/room.js"></script>
+</body>
+</html>

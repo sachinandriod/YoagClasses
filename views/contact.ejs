@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+<section class="page-head"><div class="container"><span class="eyebrow">Get in touch</span><h1 class="mt-2">Raise a query</h1><p class="lead mb-0">Questions about classes, pricing or getting started? Send us a message and we'll reply by email.</p></div></section>
+<section class="section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <% if (sent) { %>
+          <div class="card-soft text-center py-5">
+            <i class="bi bi-envelope-check class-icon" style="font-size:3rem"></i>
+            <h3 class="mt-3">Thank you!</h3>
+            <p class="mb-4">Your message has been sent. We'll get back to you soon.</p>
+            <a href="/" class="btn btn-sage">Back to home</a>
+          </div>
+        <% } else { %>
+          <form method="post" action="/contact" class="card-soft" novalidate>
+            <% if (errors.length) { %>
+              <div class="alert alert-danger"><ul class="mb-0 ps-3"><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul></div>
+            <% } %>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="name">Your name *</label>
+                <input class="form-control" id="name" name="name" required maxlength="100" value="<%= values.name || '' %>">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="email">Email *</label>
+                <input class="form-control" type="email" id="email" name="email" required maxlength="200" value="<%= values.email || '' %>">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="phone">Phone (optional)</label>
+                <input class="form-control" id="phone" name="phone" maxlength="30" value="<%= values.phone || '' %>">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="message">Your question *</label>
+                <textarea class="form-control" id="message" name="message" rows="5" required minlength="10" maxlength="3000"><%= values.message || '' %></textarea>
+              </div>
+              <div style="position:absolute;left:-9999px" aria-hidden="true">
+                <label>Website <input name="website" tabindex="-1" autocomplete="off"></label>
+              </div>
+              <div class="col-12"><button class="btn btn-sage btn-lg w-100" type="submit"><i class="bi bi-send"></i> Send message</button></div>
+            </div>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

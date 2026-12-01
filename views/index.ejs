@@ -1,0 +1,86 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="eyebrow">Live online yoga</span>
+        <h1 class="display-4 mt-3">Find your calm,<br>from anywhere.</h1>
+        <p class="lead mt-3">Small-group live classes guided by an experienced instructor. No app to install &mdash; just a session code and your mat.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a href="/join" class="btn btn-sage btn-lg"><i class="bi bi-camera-video"></i> Join a class</a>
+          <a href="/classes" class="btn btn-outline-sage btn-lg">See schedule</a>
+        </div>
+        <ul class="list-inline mt-4 mb-0 hero-points">
+          <li class="list-inline-item"><i class="bi bi-check-circle-fill"></i> All levels welcome</li>
+          <li class="list-inline-item"><i class="bi bi-check-circle-fill"></i> Live &amp; interactive</li>
+          <li class="list-inline-item"><i class="bi bi-check-circle-fill"></i> Works on phone or laptop</li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-art" aria-hidden="true">
+          <div class="blob b1"></div><div class="blob b2"></div>
+          <i class="bi bi-flower1 hero-icon"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow">How it works</span>
+      <h2 class="mt-2">Three simple steps</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="card-soft h-100 text-center"><div class="step">1</div><h5>Get your code</h5><p class="mb-0">Your instructor sends you a session code before class.</p></div></div>
+      <div class="col-md-4"><div class="card-soft h-100 text-center"><div class="step">2</div><h5>Enter &amp; join</h5><p class="mb-0">Open the Join page, enter your name and code &mdash; the room opens in your browser.</p></div></div>
+      <div class="col-md-4"><div class="card-soft h-100 text-center"><div class="step">3</div><h5>Flow with us</h5><p class="mb-0">Unroll your mat, allow camera and mic, and follow along live.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-sand">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+      <div><span class="eyebrow">Our classes</span><h2 class="mt-2 mb-0">Practice that fits your day</h2></div>
+      <a href="/classes" class="link-sage">Full schedule <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4">
+      <% classes.forEach(c => { %>
+      <div class="col-sm-6 col-lg-3">
+        <div class="card-soft h-100 class-card">
+          <i class="bi <%= c.icon %> class-icon"></i>
+          <h5 class="mt-3"><%= c.name %></h5>
+          <span class="badge badge-sage"><%= c.level %></span>
+          <p class="mt-3 mb-0 small"><%= c.desc %></p>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="text-center mb-5"><span class="eyebrow">Kind words</span><h2 class="mt-2">What members say</h2></div>
+    <div class="row g-4">
+      <div class="col-md-4"><figure class="card-soft h-100 mb-0"><blockquote>“I was nervous about online yoga, but it feels like the instructor is right in my living room.”</blockquote><figcaption>— Priya S.</figcaption></figure></div>
+      <div class="col-md-4"><figure class="card-soft h-100 mb-0"><blockquote>“Joining is effortless — one code and I'm in. My back pain has improved so much.”</blockquote><figcaption>— Daniel M.</figcaption></figure></div>
+      <div class="col-md-4"><figure class="card-soft h-100 mb-0"><blockquote>“The evening restore class is the best part of my week.”</blockquote><figcaption>— Aisha K.</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="cta">
+      <h2>Have a question before you start?</h2>
+      <p class="mb-4">Ask us anything about classes, pricing or what you need to get started.</p>
+      <a href="/contact" class="btn btn-light btn-lg">Send us a message</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
