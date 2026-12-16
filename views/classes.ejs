@@ -1,17 +1,58 @@
 <%- include('partials/header') %>
 <section class="page-head"><div class="container"><span class="eyebrow">Schedule</span><h1 class="mt-2">Classes &amp; Schedule</h1><p class="lead mb-0">Weekly live classes. Times are shown as a guide &mdash; your instructor will send a session code for each class.</p></div></section>
+<section class="section pb-0">
+  <div class="container">
+    <h2 class="h4 mb-3">Upcoming sessions</h2>
+    <% if (!upcoming.length) { %>
+      <div class="card-soft text-center text-muted">No upcoming sessions scheduled yet. Check back soon.</div>
+    <% } %>
+    <div class="row g-3">
+      <% upcoming.forEach(u => { %>
+      <div class="col-12">
+        <div class="card-soft d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div>
+            <h5 class="mb-1"><%= u.title %> <% if (u.live) { %><span class="badge badge-sage">Open now</span><% } %></h5>
+            <div class="small text-muted"><i class="bi bi-calendar-event"></i> <time class="local-time" datetime="<%= u.startsAt %>"><%= u.startsAt %></time> &middot; <%= u.durationMin %> min</div>
+          </div>
+          <a href="/join" class="btn btn-sm btn-outline-sage">Join</a>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
 <section class="section">
   <div class="container">
+    <h2 class="h4 mb-3">Weekly classes</h2>
     <div class="row g-4">
-      <% classes.forEach(c => { %>
+      <% classes.forEach((c, i) => { %>
       <div class="col-md-6">
         <div class="card-soft h-100 d-flex gap-3">
           <i class="bi <%= c.icon %> class-icon flex-shrink-0"></i>
           <div>
-            <h4 class="mb-1"><%= c.name %></h4>
+            <h4 class="mb-1"><a href="#" class="class-title text-reset text-decoration-none" data-bs-toggle="modal" data-bs-target="#classModal<%= i %>"><%= c.name %></a></h4>
             <span class="badge badge-sage"><%= c.level %></span>
             <p class="mt-3 mb-2"><%= c.desc %></p>
             <div class="small text-muted"><i class="bi bi-clock"></i> <%= c.time %></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal fade" id="classModal<%= i %>" tabindex="-1" aria-labelledby="classModalLabel<%= i %>" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="classModalLabel<%= i %>"><i class="bi <%= c.icon %> me-2"></i><%= c.name %></h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <span class="badge badge-sage"><%= c.level %></span>
+              <p class="mt-3"><%= c.desc %></p>
+              <div class="small text-muted"><i class="bi bi-clock"></i> <%= c.time %></div>
+            </div>
+            <div class="modal-footer">
+              <a href="/join" class="btn btn-sage">Join a class</a>
+              <a href="/contact" class="btn btn-outline-secondary">Ask a question</a>
+            </div>
           </div>
         </div>
       </div>
@@ -22,4 +63,5 @@
     </div>
   </div>
 </section>
+<script src="/js/local-time.js"></script>
 <%- include('partials/footer') %>

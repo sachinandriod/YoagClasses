@@ -10,7 +10,7 @@
     <div class="card-soft mb-5">
       <h2 class="h4 mb-3">Create a class session</h2>
       <form method="post" action="/admin/sessions" id="create-form" class="row g-3 align-items-end">
-        <div class="col-md-4"><label class="form-label" for="title">Title</label><input class="form-control" id="title" name="title" value="Morning Flow" required maxlength="80"></div>
+        <div class="col-md-4"><label class="form-label" for="title">Title</label><select class="form-select" id="title" name="title" required><% classes.forEach((c, i) => { %><option value="<%= c.name %>"<%= i === 0 ? ' selected' : '' %>><%= c.name %></option><% }) %></select></div>
         <div class="col-md-4"><label class="form-label" for="startsAt">Starts at (your local time)</label><input class="form-control" type="datetime-local" id="startsAt" name="startsAt" required></div>
         <div class="col-md-2"><label class="form-label" for="durationMin">Minutes</label><input class="form-control" type="number" id="durationMin" name="durationMin" value="60" min="15" max="240" required></div>
         <div class="col-md-2"><button class="btn btn-sage w-100" type="submit"><i class="bi bi-plus-lg"></i> Create</button></div>

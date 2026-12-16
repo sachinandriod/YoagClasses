@@ -2,6 +2,7 @@ const router = require('express').Router();
 const crypto = require('crypto');
 const rateLimit = require('express-rate-limit');
 const store = require('../lib/store');
+const classes = require('../lib/classes');
 
 const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false });
 
@@ -25,7 +26,7 @@ router.post('/logout', (req, res) => req.session.destroy(() => res.redirect('/')
 router.get('/', requireAdmin, (req, res) => {
   const sessions = store.all().map((s) => ({ ...s, status: store.status(s) }));
   const base = `${req.protocol}://${req.get('host')}`;
-  res.render('admin', { title: 'Instructor Dashboard', sessions, base });
+  res.render('admin', { title: 'Instructor Dashboard', sessions, base, classes });
 });
 
 router.post('/sessions', requireAdmin, (req, res) => {
