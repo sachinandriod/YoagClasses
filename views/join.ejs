@@ -5,12 +5,12 @@
       <div class="col-md-8 col-lg-5">
         <div class="card-soft">
           <div class="text-center mb-4">
-            <i class="bi bi-camera-video class-icon" style="font-size:2.5rem"></i>
+            <span class="class-icon icon-lg"><i class="bi bi-camera-video"></i></span>
             <h1 class="h2 mt-2">Join your class</h1>
             <p class="text-muted mb-0">Enter the session code your instructor sent you.</p>
           </div>
           <% if (error) { %><div class="alert alert-danger" role="alert"><%= error %></div><% } %>
-          <form method="post" action="/join">
+          <form method="post" action="/join" data-loading="Opening your class…">
             <div class="mb-3">
               <label class="form-label" for="name">Your name</label>
               <input class="form-control form-control-lg" id="name" name="name" required maxlength="60" autocomplete="given-name" value="<%= values.name || '' %>">

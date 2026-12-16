@@ -18,11 +18,29 @@
         </ul>
       </div>
       <div class="col-lg-6">
-        <div class="hero-art" aria-hidden="true">
-          <div class="blob b1"></div><div class="blob b2"></div>
-          <i class="bi bi-flower1 hero-icon"></i>
+        <div class="hero-panel">
+          <div class="hero-panel-head"><h2>This week's classes</h2><span class="live-dot">Live online</span></div>
+          <div class="next-up" data-next-class hidden></div>
+          <% classes.forEach(c => { %>
+          <div class="mini-class" data-days="<%= c.time.split('·')[0].split('/').map(d => d.trim()).join(',') %>" data-time="<%= c.time %>" data-name="<%= c.name %>">
+            <span class="mini-icon"><i class="bi <%= c.icon %>"></i></span>
+            <div class="flex-grow-1"><strong><%= c.name %> <span class="today-slot"></span></strong><span class="t"><%= c.time %> &middot; <%= c.level %></span></div>
+          </div>
+          <% }) %>
+          <a href="/classes" class="btn btn-sage w-100 mt-3">View full schedule</a>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="container">
+    <div class="row">
+      <div class="col-6 col-lg-3"><div class="item"><i class="bi bi-camera-video"></i><div><strong>Live &amp; interactive</strong><small>Real-time guidance</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="item"><i class="bi bi-people"></i><div><strong>Small groups</strong><small>Personal attention</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="item"><i class="bi bi-phone"></i><div><strong>Any device</strong><small>No app to install</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="item"><i class="bi bi-person-check"></i><div><strong>All levels</strong><small>Beginner friendly</small></div></div></div>
     </div>
   </div>
 </section>
@@ -31,7 +49,7 @@
   <div class="container">
     <div class="text-center mb-5">
       <span class="eyebrow">How it works</span>
-      <h2 class="mt-2">Three simple steps</h2>
+      <h2 class="mt-2 section-title">Three simple steps</h2>
     </div>
     <div class="row g-4">
       <div class="col-md-4"><div class="card-soft h-100 text-center"><div class="step">1</div><h5>Get your code</h5><p class="mb-0">Your instructor sends you a session code before class.</p></div></div>
@@ -44,16 +62,16 @@
 <section class="section bg-sand">
   <div class="container">
     <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
-      <div><span class="eyebrow">Our classes</span><h2 class="mt-2 mb-0">Practice that fits your day</h2></div>
+      <div><span class="eyebrow">Our classes</span><h2 class="mt-2 mb-0 section-title">Practice that fits your day</h2></div>
       <a href="/classes" class="link-sage">Full schedule <i class="bi bi-arrow-right"></i></a>
     </div>
     <div class="row g-4">
       <% classes.forEach(c => { %>
       <div class="col-sm-6 col-lg-3">
-        <div class="card-soft h-100 class-card">
-          <i class="bi <%= c.icon %> class-icon"></i>
+        <div class="card-soft h-100 class-card" data-days="<%= c.time.split('·')[0].split('/').map(d => d.trim()).join(',') %>">
+          <span class="class-icon"><i class="bi <%= c.icon %>"></i></span>
           <h5 class="mt-3"><%= c.name %></h5>
-          <span class="badge badge-sage"><%= c.level %></span>
+          <span class="badge badge-sage"><%= c.level %></span> <span class="today-slot"></span>
           <p class="mt-3 mb-0 small"><%= c.desc %></p>
         </div>
       </div>
@@ -64,11 +82,33 @@
 
 <section class="section">
   <div class="container">
-    <div class="text-center mb-5"><span class="eyebrow">Kind words</span><h2 class="mt-2">What members say</h2></div>
+    <div class="text-center mb-5"><span class="eyebrow">Kind words</span><h2 class="mt-2 section-title">What members say</h2></div>
     <div class="row g-4">
-      <div class="col-md-4"><figure class="card-soft h-100 mb-0"><blockquote>“I was nervous about online yoga, but it feels like the instructor is right in my living room.”</blockquote><figcaption>— Priya S.</figcaption></figure></div>
-      <div class="col-md-4"><figure class="card-soft h-100 mb-0"><blockquote>“Joining is effortless — one code and I'm in. My back pain has improved so much.”</blockquote><figcaption>— Daniel M.</figcaption></figure></div>
-      <div class="col-md-4"><figure class="card-soft h-100 mb-0"><blockquote>“The evening restore class is the best part of my week.”</blockquote><figcaption>— Aisha K.</figcaption></figure></div>
+      <div class="col-md-4"><figure class="card-soft h-100 mb-0"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>“I was nervous about online yoga, but it feels like the instructor is right in my living room.”</blockquote><figcaption>— Priya S.</figcaption></figure></div>
+      <div class="col-md-4"><figure class="card-soft h-100 mb-0"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>“Joining is effortless — one code and I'm in. My back pain has improved so much.”</blockquote><figcaption>— Daniel M.</figcaption></figure></div>
+      <div class="col-md-4"><figure class="card-soft h-100 mb-0"><div class="stars" aria-hidden="true">★★★★★</div><blockquote>“The evening restore class is the best part of my week.”</blockquote><figcaption>— Aisha K.</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="breath-card" data-breath>
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <span class="eyebrow">Try it now</span>
+          <h2 class="mt-2 section-title">Take a one-minute breath break</h2>
+          <p class="text-muted mb-4">Follow the circle: breathe in as it grows, hold, then breathe out slowly as it softens. A small taste of how every class begins.</p>
+          <button type="button" class="btn btn-sage btn-lg breath-toggle"><i class="bi bi-play-fill"></i> Start breathing</button>
+          <div class="breath-rounds small text-muted mt-3" aria-live="polite"></div>
+        </div>
+        <div class="col-lg-6">
+          <div class="breath-stage">
+            <div class="breath-circle"></div>
+            <div class="breath-label" aria-live="polite">Ready when you are</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -77,7 +117,7 @@
   <div class="container">
     <div class="cta">
       <h2>Have a question before you start?</h2>
-      <p class="mb-4">Ask us anything about classes, pricing or what you need to get started.</p>
+      <p class="mb-4 mx-auto" style="max-width:34rem">Ask us anything about classes, pricing or what you need to get started.</p>
       <a href="/contact" class="btn btn-light btn-lg">Send us a message</a>
     </div>
   </div>
